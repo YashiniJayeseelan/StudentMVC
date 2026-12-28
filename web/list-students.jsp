@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List, com.student.model.Student" %>
 
@@ -10,6 +11,11 @@
 <body>
 
     <h2>Student Records (MVC Pattern)</h2>
+
+    <!-- Link to add a new student -->
+    <p>
+        <a href="students?action=new">+ Add New Student</a>
+    </p>
 
     <table border="1" cellpadding="8" cellspacing="0">
 

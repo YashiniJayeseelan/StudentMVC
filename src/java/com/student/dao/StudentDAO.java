@@ -13,6 +13,7 @@ import java.util.List;
 
 public class StudentDAO {
 
+    // Get all students from database
     public List<Student> getAllStudents() throws SQLException {
 
         List<Student> students = new ArrayList<>();
@@ -38,5 +39,24 @@ public class StudentDAO {
         }
 
         return students;
+    }
+
+    // Add a new student into database
+    public void addStudent(Student student) throws SQLException {
+
+        String sql = "INSERT INTO students "
+                + "(matric_no, name, email, program) "
+                + "VALUES (?, ?, ?, ?)";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, student.getMatricNo());
+            stmt.setString(2, student.getName());
+            stmt.setString(3, student.getEmail());
+            stmt.setString(4, student.getProgram());
+
+            stmt.executeUpdate();
+        }
     }
 }
